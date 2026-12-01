@@ -68,7 +68,7 @@ class PhotoDetailsListFragment : Fragment() {
     }
 
     /**
-     * This function will set the livedata observables to listen to the change in API response
+     * This function will set the liveData observables to listen to the change in API response
      * values and loader value.
      * */
     private fun subscribeToObservables() {

@@ -23,13 +23,13 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
-import androidx.compose.material.darkColors
-import androidx.compose.material.lightColors
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
@@ -43,22 +43,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import com.nilesh.practiceapps.R
 import com.google.android.gms.common.api.ResolvableApiException
+import com.google.android.gms.tasks.Task
+import com.nilesh.practiceapps.database.model.UserRecordsListDetails
+import com.nilesh.practiceapps.databinding.FragmentUserRecordsBinding
+import com.nilesh.practiceapps.network.ResponseStatus
+import com.nilesh.practiceapps.ui.activity.MainActivity
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.LocationSettingsRequest
 import com.google.android.gms.location.LocationSettingsResponse
 import com.google.android.gms.location.Priority
 import com.google.android.gms.location.SettingsClient
-import com.google.android.gms.tasks.Task
-import com.nilesh.practiceapps.R
-import com.nilesh.practiceapps.database.model.UserRecordsListDetails
-import com.nilesh.practiceapps.databinding.FragmentUserRecordsBinding
-import com.nilesh.practiceapps.network.ResponseStatus
-import com.nilesh.practiceapps.ui.activity.MainActivity
 import com.nilesh.practiceapps.utils.CommonUtils
 import com.nilesh.practiceapps.utils.CommonUtils.USER_RECORDS_LIST_DETAILS
-import com.nilesh.practiceapps.utils.LogUtils
 import com.nilesh.practiceapps.utils.showToastMessage
 import com.nilesh.practiceapps.viewmodel.UserRecordsViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -81,7 +80,7 @@ class UserRecordsFragment : Fragment() {
         return binding.root.apply {
             binding.composeView.setContent {
                 MaterialTheme(
-                    colors = if (isSystemInDarkTheme()) darkColors() else lightColors()
+                    colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
                 ) {
                     UserRecordListView(viewModel.userRecordsSnapshotStateList)
                 }
@@ -147,8 +146,7 @@ class UserRecordsFragment : Fragment() {
             content = { padding ->
                 Row {
                     Column(
-                        modifier = Modifier
-                            .padding(padding)
+                        modifier = Modifier.padding(padding)
                             .fillMaxWidth()
                             .align(Alignment.CenterVertically)
                     ) {
@@ -169,7 +167,6 @@ class UserRecordsFragment : Fragment() {
      *
      * @param userRecordsListDetails The UserRecordsListDetails object
      * */
-    @OptIn(ExperimentalMaterialApi::class)
     @Composable
     private fun SingleUserRecordView(userRecordsListDetails: UserRecordsListDetails) {
         val context = LocalContext.current
@@ -204,8 +201,8 @@ class UserRecordsFragment : Fragment() {
                 .padding(8.dp, 8.dp)
                 .fillMaxWidth()
                 .wrapContentHeight(),
-            elevation = 2.dp,
-            backgroundColor = colorResource(R.color.blue_light_tint),
+            elevation = CardDefaults.cardElevation(2.dp),
+            colors = CardDefaults.cardColors(colorResource(R.color.blue_light_tint)),
             shape = RoundedCornerShape(8.dp)
         ) {
             Row {

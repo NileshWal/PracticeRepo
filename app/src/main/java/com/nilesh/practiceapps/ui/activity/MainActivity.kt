@@ -1,7 +1,7 @@
 package com.nilesh.practiceapps.ui.activity
 
+
 import android.os.Bundle
-import android.util.Log
 import android.view.MenuItem
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -10,13 +10,13 @@ import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
-import com.google.android.material.navigation.NavigationView
 import com.nilesh.practiceapps.R
 import com.nilesh.practiceapps.databinding.ActivityMainBinding
 import com.nilesh.practiceapps.ui.fragment.MapsFragment
 import com.nilesh.practiceapps.ui.fragment.PhotoDetailsListFragment
 import com.nilesh.practiceapps.ui.fragment.UserRecordsFragment
 import com.nilesh.practiceapps.utils.LogUtils
+import com.google.android.material.navigation.NavigationView
 import dagger.hilt.android.AndroidEntryPoint
 
 

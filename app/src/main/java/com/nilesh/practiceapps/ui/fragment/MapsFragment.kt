@@ -7,6 +7,10 @@ import android.view.ViewGroup
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.fragment.app.Fragment
+import com.nilesh.practiceapps.R
+import com.nilesh.practiceapps.database.model.UserRecordsListDetails
+import com.nilesh.practiceapps.databinding.FragmentMapsBinding
+import com.nilesh.practiceapps.utils.CommonUtils.USER_RECORDS_LIST_DETAILS
 import com.google.android.gms.maps.MapsInitializer
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
@@ -16,10 +20,7 @@ import com.google.maps.android.compose.MapType
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
-import com.nilesh.practiceapps.R
-import com.nilesh.practiceapps.database.model.UserRecordsListDetails
-import com.nilesh.practiceapps.databinding.FragmentMapsBinding
-import com.nilesh.practiceapps.utils.CommonUtils.USER_RECORDS_LIST_DETAILS
+
 
 class MapsFragment : Fragment() {
 

@@ -9,10 +9,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.Button
-import androidx.compose.material.Card
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.OutlinedTextField
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -30,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.nilesh.practiceapps.R
 import com.nilesh.practiceapps.compose_route.Routes
@@ -38,7 +36,6 @@ import com.nilesh.practiceapps.network.ResponseClass
 import com.nilesh.practiceapps.viewmodel.UserListViewModel
 
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun UserListScreen(
     modifier: Modifier = Modifier,
@@ -46,7 +43,9 @@ fun UserListScreen(
     userListViewModel: UserListViewModel = hiltViewModel<UserListViewModel>()
 ) {
 
-    val context = LocalContext.current
+    val emptyList = stringResource(R.string.list_is_empty)
+    val entryPosition = stringResource(R.string.enter_a_position_value)
+    val somethingWentWrong = stringResource(R.string.something_went_wrong)
 
     val focusRequester = remember {
         FocusRequester()
@@ -108,9 +107,9 @@ fun UserListScreen(
                         end.linkTo(parent.end)
                     }, onClick = {
                     if (userList.isEmpty()) {
-                        uiMessage = context.getString(R.string.list_is_empty)
+                        uiMessage = emptyList
                     } else if (requestedPosition.isBlank()) {
-                        uiMessage = context.getString(R.string.enter_a_position_value)
+                        uiMessage = entryPosition
                     } else if (userList.size < requestedPosition.toInt()) {
                         uiMessage =
                             "The list has ${userList.size} items and you requested ${requestedPosition.toInt()}th item"
@@ -121,7 +120,7 @@ fun UserListScreen(
                         )
                         navController.navigate(Routes.USER_LIST_DETAIL_SCREEN)
                     } else {
-                        uiMessage = context.getString(R.string.something_went_wrong)
+                        uiMessage = somethingWentWrong
                     }
                     requestedPosition = ""
                 }) {
@@ -141,15 +140,16 @@ fun UserListScreen(
                     }
             ) {
                 items(items = userList) { userListItem ->
-                    Card(modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(4.dp, 3.dp, 4.dp, 3.dp), onClick = {
-                        navController.currentBackStackEntry?.savedStateHandle?.set(
-                            "userListItem",
-                            userListItem
-                        )
-                        navController.navigate(Routes.USER_LIST_DETAIL_SCREEN)
-                    }) {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(4.dp, 3.dp, 4.dp, 3.dp), onClick = {
+                            navController.currentBackStackEntry?.savedStateHandle?.set(
+                                "userListItem",
+                                userListItem
+                            )
+                            navController.navigate(Routes.USER_LIST_DETAIL_SCREEN)
+                        }) {
                         UserItemData(userData = userListItem)
                     }
                 }
