@@ -1,10 +1,7 @@
 package com.nilesh.practiceapps.utils
 
-import android.app.Activity
 import android.content.Context
 import android.net.ConnectivityManager
-import android.widget.Toast
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -31,20 +28,6 @@ object CommonUtils {
         return netInfo != null && netInfo.isConnected
     }
 
-}
-
-/**
- * This function will show toast message for long duration.
- *
- * @param context Context object.
- * @param message String message to be displayed.
- * */
-fun Fragment.showToastMessage(context: Context, message: String) {
-    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
-}
-
-fun Activity.showToastMessage(context: Context, message: String) {
-    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
 }
 
 /**

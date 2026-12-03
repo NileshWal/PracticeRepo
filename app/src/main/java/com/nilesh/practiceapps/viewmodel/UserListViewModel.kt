@@ -18,13 +18,21 @@ class UserListViewModel @Inject constructor() : ViewModel() {
     private val _dataList = MutableLiveData<List<ResponseClass.UserData>>()
     val dataList: LiveData<List<ResponseClass.UserData>> = _dataList
 
+    private val _isError = MutableLiveData(false)
+    val isError: LiveData<Boolean> = _isError
+
     fun fetchUserList() {
         viewModelScope.launch(Dispatchers.IO) {
-            val call = NetworkInstance.getInstance(NetworkInstance.COMPOSE_BASE_URL).fetchUserList()
-            if (call.isNotEmpty()) {
-                _dataList.postValue(call)
-            } else {
-                //TODO: Code a proper error case handling.
+            _isError.postValue(false)
+            try {
+                val call = NetworkInstance.getInstance(NetworkInstance.COMPOSE_BASE_URL).fetchUserList()
+                if (call.isNotEmpty()) {
+                    _dataList.postValue(call)
+                } else {
+                    _isError.postValue(true)
+                }
+            } catch (e: Exception) {
+                _isError.postValue(true)
             }
         }
     }

@@ -1,40 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#8FA8D6</color>
-    <color name="purple_500">#3A5A8C</color>
-    <color name="purple_700">#263D5E</color>
-    <color name="teal_200">#5DCAA5</color>
-    <color name="teal_700">#0F6E56</color>
-
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="white_tint">#F7F8FA</color>
-    <color name="black_tint">#80000000</color>
-    <color name="blue">#3A5A8C</color>
-    <color name="blue_light_tint">#EDF2F9</color>
-    <color name="purple_light_tint">#EDF2F9</color>
-
-    <color name="text_primary">#1C1F26</color>
-    <color name="text_secondary">#5F6673</color>
-    <color name="card_background">#FFFFFFFF</color>
-    <color name="screen_background">#F4F5F7</color>
-    <color name="divider">#E3E6EB</color>
-    <color name="badge_overlay">#99000000</color>
+    <color name="window_background">#F4FBFA</color>
+    <color name="ic_launcher_background">#E3F0EF</color>
+    <color name="m3_primary">#006A6A</color>
+    <color name="m3_onPrimary">#FFFFFF</color>
+    <color name="m3_primaryContainer">#6FF7F6</color>
+    <color name="m3_onPrimaryContainer">#002020</color>
+    <color name="m3_secondary">#4A6363</color>
+    <color name="m3_onSecondary">#FFFFFF</color>
+    <color name="m3_secondaryContainer">#CCE8E7</color>
+    <color name="m3_onSecondaryContainer">#051F1F</color>
+    <color name="m3_tertiary">#4B607C</color>
+    <color name="m3_error">#BA1A1A</color>
+    <color name="m3_onError">#FFFFFF</color>
+    <color name="m3_background">#F4FBFA</color>
+    <color name="m3_onBackground">#161D1D</color>
+    <color name="m3_surface">#F4FBFA</color>
+    <color name="m3_onSurface">#161D1D</color>
+    <color name="m3_surfaceVariant">#DAE5E4</color>
+    <color name="m3_onSurfaceVariant">#3F4948</color>
+    <color name="m3_outline">#6F7979</color>
+    <color name="m3_outlineVariant">#BEC9C8</color>
+    <color name="m3_surfaceContainerLowest">#FFFFFF</color>
+    <color name="m3_surfaceContainerLow">#EEF5F4</color>
+    <color name="m3_surfaceContainer">#E9EFEE</color>
+    <color name="m3_surfaceContainerHigh">#E3E9E9</color>
+    <color name="m3_surfaceContainerHighest">#DDE4E3</color>
 </resources>
-
-<!--
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="white_tint">#F5F5F5</color>
-    <color name="black_tint">#80000000</color>
-    <color name="blue">#0073E6</color>
-    <color name="blue_light_tint">#F2FCFF</color>
-    <color name="purple_light_tint">#FEF2FF</color>
-</resources>-->

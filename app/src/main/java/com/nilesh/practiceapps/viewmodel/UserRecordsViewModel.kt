@@ -47,6 +47,7 @@ class UserRecordsViewModel @Inject constructor(userRecordsRepository: UserRecord
                 is NetworkResultState.Success -> {
                     //Clear the DB of already existing API list.
                     mUserRecordsRepository.clearUserRecordsDB()
+                    _userRecordsMutableStateList.clear()
                     val parsedArray = mutableStateListOf<UserRecordsListDetails>()
                     apiResponse.data.let { it ->
                         if (it.users.isEmpty()) {

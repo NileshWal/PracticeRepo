@@ -87,6 +87,13 @@ dependencies {
     implementation(libs.logging.interceptor)
     implementation(libs.gson)
 
+    // Image loading for Compose
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+
+    // System splash screen (Android 12+ look, backported)
+    implementation(libs.androidx.core.splashscreen)
+
     //Glide - non Compose
     implementation(libs.glide)
     annotationProcessor(libs.compiler)
@@ -98,6 +105,12 @@ dependencies {
 
     //Jetpack Compose HILT
     implementation(libs.androidx.hilt.navigation.compose)
+
+    // XML screen (Photos): fragment hosted inside Compose, RecyclerView, pull-to-refresh, ImageView loading
+    implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.fragment.compose)
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.coil.views)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)

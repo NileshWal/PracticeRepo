@@ -8,7 +8,6 @@ import com.nilesh.practiceapps.repository.PhotoDetailsListRepository
 import com.nilesh.practiceapps.repository.PhotoDetailsListRepositoryImpl
 import com.nilesh.practiceapps.repository.UserRecordsRepository
 import com.nilesh.practiceapps.repository.UserRecordsRepositoryImpl
-import com.nilesh.practiceapps.ui.adapter.PhotoDetailsAdapter
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -45,9 +44,4 @@ object AppModule {
         appDatabase: AppDatabase
     ): UserRecordsRepository =
         UserRecordsRepositoryImpl(networkInstance, appDatabase)
-
-    @Provides
-    @Singleton
-    fun providesPhotoDetailsAdapter(@ApplicationContext context: Context): PhotoDetailsAdapter =
-        PhotoDetailsAdapter(context, mutableListOf())
 }
